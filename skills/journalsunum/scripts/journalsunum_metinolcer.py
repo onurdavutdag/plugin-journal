@@ -25,6 +25,7 @@ every report says so in its `basis` block.
 
 from __future__ import annotations
 
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -95,7 +96,36 @@ def _slide_number(name: str) -> int:
     return int(stem) if stem.isdigit() else 0
 
 
+def presentation_slide_order(archive: zipfile.ZipFile) -> dict[str, int]:
+    """Map ppt/slides/slideN.xml to its 1-based position in the presentation.
+
+    The part's file number is NOT its position: PowerPoint keeps `slide5.xml` as the
+    fifth part after it is dragged to second place. The order lives in
+    `ppt/presentation.xml` `p:sldIdLst` (r:id) -> `ppt/_rels/presentation.xml.rels` Target.
+    An unreadable or missing list yields an empty map; callers fall back to file numbers.
+    The --privacy scan in `journalsunum_destedogrula.py` uses this same resolver.
+    """
+    order: dict[str, int] = {}
+    try:
+        rels = ET.fromstring(archive.read("ppt/_rels/presentation.xml.rels"))
+        targets = {
+            rel.get("Id"): "ppt/"
+            + rel.get("Target", "").lstrip("/").replace("ppt/", "", 1)
+            for rel in rels
+        }
+        pres = ET.fromstring(archive.read("ppt/presentation.xml"))
+        ids = pres.find(f"{{{P_NS}}}sldIdLst")
+        for pos, sld in enumerate(ids if ids is not None else [], start=1):
+            target = targets.get(sld.get(f"{{{R_NS}}}id"))
+            if target:
+                order[target] = pos
+    except (KeyError, ET.ParseError):
+        pass
+    return order
+
+
 def _slide_parts(archive: zipfile.ZipFile) -> list[str]:
+    """Slide parts in presentation order; parts outside `p:sldIdLst` follow by file number."""
     names = [
         n
         for n in archive.namelist()
@@ -103,7 +133,8 @@ def _slide_parts(archive: zipfile.ZipFile) -> list[str]:
         and n.endswith(".xml")
         and _slide_number(n) > 0
     ]
-    return sorted(names, key=_slide_number)
+    order = presentation_slide_order(archive)
+    return sorted(names, key=lambda n: (order.get(n, 10**6), _slide_number(n)))
 
 
 def _preflight_part(archive: zipfile.ZipFile, name: str) -> None:
@@ -633,6 +664,10 @@ def _judge_slide(slide: dict[str, Any], t: dict[str, float]) -> list[dict[str, A
                 )
             )
 
+    # `slide` is the presentation position; `part` names the package part it was read
+    # from, which differs from the position once slides are added or reordered.
+    for finding in out:
+        finding["part"] = slide["part"]
     return out
 
 
@@ -662,10 +697,9 @@ def measure_deck(
             if not parts:
                 raise CliError("package contains no ppt/slides/slideN.xml part")
             slide_height = _slide_height_emu(archive)
-            for part in parts:
-                measured = _measure_slide(
-                    archive, part, _slide_number(part), slide_height
-                )
+            # Number by presentation position, not by the part's file number.
+            for position, part in enumerate(parts, start=1):
+                measured = _measure_slide(archive, part, position, slide_height)
                 findings.extend(_judge_slide(measured, limits))
                 # The bullet text itself stays out of the report: the agent already has
                 # the outline, and a deck's full text would flood its context.
@@ -711,13 +745,21 @@ def summarize(report: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
         "body budget and checked against their own floor",
     ]
     warnings = [
-        f"Slide {f['slide']}: {f['message']} [{f['code']}]"
+        f"Slide {_slide_label(f)}: {f['message']} [{f['code']}]"
         for f in report["findings"]
         if f["severity"] == "warning"
     ]
     issues = [
-        f"Slide {f['slide']}: {f['message']} [{f['code']}]"
+        f"Slide {_slide_label(f)}: {f['message']} [{f['code']}]"
         for f in report["findings"]
         if f["severity"] == "issue"
     ]
     return info, warnings, issues
+
+
+def _slide_label(finding: dict[str, Any]) -> str:
+    """The position, plus the part leaf only when it no longer matches the position."""
+    part = finding.get("part")
+    if part and _slide_number(part) != finding["slide"]:
+        return f"{finding['slide']} ({part.rsplit('/', 1)[-1]})"
+    return str(finding["slide"])

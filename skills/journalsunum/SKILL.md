@@ -224,6 +224,8 @@ material, never an output**: nothing under `input/` is written.
    it can open, so what it does not list is **not thereby clean**: burned-in identifiers are
    checked on the rendered PNGs of every imaging slide, not only on the files the scan names,
    and an embedded video is either inspected beyond its poster frame or reported as not inspected.
+   Extract `ppt/media/` and view every image at full size, because a rendered slide shows what
+   PowerPoint draws, not what the file carries.
    Pass the dump, the grid and the measured findings to `journalsunum-s-danisman` as an
    existing deck: it returns the critique and a skeleton **fitted to this draft** (which
    slides stay, merge, split, go to backup; where the budget is exceeded). The measurement

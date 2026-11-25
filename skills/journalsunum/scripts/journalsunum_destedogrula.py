@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Adapted from k-dense-ai/scientific-agent-skills/skills/scientific-slides/scripts/validate_presentation.py, MIT, K-Dense Inc. Renamed to this package's N12 rule; imports re-pointed; 1.20.0 added the text-budget pass (journalsunum_metinolcer), --json/--output/--thresholds and exit 2 for an unreadable package; 1.21.0 made file size a warning and added --privacy (identifier review scan) (nothing else changed).
+# Adapted from k-dense-ai/scientific-agent-skills/skills/scientific-slides/scripts/validate_presentation.py, MIT, K-Dense Inc. Renamed to this package's N12 rule; imports re-pointed; 1.20.0 added the text-budget pass (journalsunum_metinolcer), --json/--output/--thresholds and exit 2 for an unreadable package; 1.21.0 made file size a warning and added --privacy (identifier review scan); 2026-11-25 numbered text-budget findings by presentation position with the part name beside it (#988) and added PRIVACY_NAME_ID, PRIVACY_CROPPED_MEDIA and PRIVACY_SCREEN_CAPTURE (#987) (nothing else changed).
 """
 Presentation Validation Script
 
@@ -269,24 +269,95 @@ class PresentationValidator:
         'cp': 'http://schemas.openxmlformats.org/package/2006/metadata/core-properties',
     }
 
+    # A capitalised name (1-3 words, Turkish capitals included) beside a 7-10 digit number:
+    # "Ayşe Yılmaz-38302999", "Ayşe Yılmaz 38302999", "38302999 Ayşe Yılmaz" (observation #987).
+    # An 11-digit number is PRIVACY_NATIONAL_ID; the digit guards keep the two apart.
+    _NAME = r'[A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü]+(?:[ \t]+[A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü]+){0,2}'
+    _NUM = r'(?<!\d)\d{7,10}(?!\d)'
+    PRIVACY_NAME_ID = re.compile(
+        r'(?<![A-Za-zÇĞİÖŞÜçğıöşü])' + _NAME + r'[ \t]*[-–(,:/]?[ \t]*' + _NUM
+        + r'|' + _NUM + r'[ \t]*[-–),:/]?[ \t]*' + _NAME + r'(?![A-Za-zÇĞİÖŞÜçğıöşü])'
+    )
+    # Pixel sizes of common screens: an embedded image this size is most likely a screenshot
+    # (PACS viewer, hospital system), which carries whatever the screen showed.
+    PRIVACY_SCREEN_SIZES = {(1600, 900), (1920, 1080), (1366, 768), (1280, 720), (2560, 1440)}
+
     def _privacy_slide_order(self, zf) -> Dict[str, int]:
-        """Map ppt/slides/slideN.xml to its position in the presentation (not its file number)."""
-        order: Dict[str, int] = {}
+        """Map ppt/slides/slideN.xml to its position in the presentation (not its file number).
+
+        One resolver for both passes: the text-budget pass numbers its findings with it too.
+        """
+        from journalsunum_metinolcer import presentation_slide_order
+
+        return presentation_slide_order(zf)
+
+    @staticmethod
+    def _image_pixel_size(zf, part) -> Optional[Tuple[int, int]]:
+        """(width, height) from a PNG IHDR or a JPEG SOF header, stdlib only; None otherwise."""
+        import struct
+
         try:
-            rels = ET.fromstring(zf.read('ppt/_rels/presentation.xml.rels'))
-            targets = {
-                rel.get('Id'): 'ppt/' + rel.get('Target', '').lstrip('/').replace('ppt/', '', 1)
-                for rel in rels
-            }
-            pres = ET.fromstring(zf.read('ppt/presentation.xml'))
-            ids = pres.find('p:sldIdLst', self.NS)
-            for pos, sld in enumerate(ids if ids is not None else [], start=1):
-                target = targets.get(sld.get('{%s}id' % self.NS['r']))
-                if target:
-                    order[target] = pos
+            with zf.open(part) as fh:
+                head = fh.read(26)
+                if head[:8] == b'\x89PNG\r\n\x1a\n' and head[12:16] == b'IHDR':
+                    return struct.unpack('>II', head[16:24])
+                if head[:2] != b'\xff\xd8':
+                    return None
+                buf = head[2:]
+
+                def take(n):
+                    nonlocal buf
+                    while len(buf) < n:
+                        chunk = fh.read(65536)
+                        if not chunk:
+                            raise EOFError
+                        buf += chunk
+                    out, buf = buf[:n], buf[n:]
+                    return out
+
+                while True:
+                    byte = take(1)
+                    if byte != b'\xff':
+                        continue
+                    marker = take(1)[0]
+                    while marker == 0xFF:
+                        marker = take(1)[0]
+                    if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                        continue
+                    if marker in (0xD9, 0xDA):  # end of image / start of scan: no SOF ahead
+                        return None
+                    length = struct.unpack('>H', take(2))[0]
+                    if length < 2:
+                        return None
+                    if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                        seg = take(length - 2)
+                        height, width = struct.unpack('>HH', seg[1:5])
+                        return width, height
+                    take(length - 2)
+        except (EOFError, KeyError, struct.error, zipfile.BadZipFile, OSError):
+            return None
+
+    def _privacy_slide_media(self, zf, part) -> Dict[str, str]:
+        """r:id -> media part for one slide, from its _rels (internal targets only)."""
+        import posixpath
+
+        directory, _, leaf = part.rpartition('/')
+        rels_name = f'{directory}/_rels/{leaf}.rels'
+        out: Dict[str, str] = {}
+        try:
+            rels = ET.fromstring(zf.read(rels_name))
         except (KeyError, ET.ParseError):
-            pass
-        return order
+            return out
+        for rel in rels:
+            if (rel.get('TargetMode') or 'Internal') != 'Internal':
+                continue
+            target = rel.get('Target', '')
+            if target.startswith('/'):
+                resolved = target.lstrip('/')
+            else:
+                resolved = posixpath.normpath(posixpath.join(directory, target))
+            out[rel.get('Id')] = resolved
+        return out
 
     def _check_privacy(self):
         findings: List[Dict] = []
@@ -308,6 +379,18 @@ class PresentationValidator:
                 add('PRIVACY_NATIONAL_ID', '11-digit number in text — national ID number?', m.group(0), slide, part)
             for m in self.PRIVACY_RECORD_WORDS.finditer(text):
                 add('PRIVACY_RECORD_REFERENCE', 'record/patient reference in text', m.group(0), slide, part)
+            for m in self.PRIVACY_NAME_ID.finditer(text):
+                add('PRIVACY_NAME_ID',
+                    'capitalised name beside a 7-10 digit number — patient name + protocol/record number?',
+                    m.group(0), slide, part)
+
+        def paragraph_text(root):
+            # Runs of one paragraph are joined without a gap (PowerPoint splits a name or a
+            # number across runs at spell-check and formatting boundaries); paragraphs by a newline.
+            return '\n'.join(
+                ''.join(t.text or '' for t in p.iter('{%s}t' % self.NS['a']))
+                for p in root.iter('{%s}p' % self.NS['a'])
+            )
 
         try:
             zf = zipfile.ZipFile(self.filepath)
@@ -331,8 +414,25 @@ class PresentationValidator:
                 except ET.ParseError:
                     add('PRIVACY_UNREADABLE', 'slide XML does not parse', slide=slide, part=part)
                     continue
-                texts = [t.text or '' for t in root.iter('{%s}t' % self.NS['a'])]
-                scan_text(' '.join(texts), slide, part)
+                scan_text(paragraph_text(root), slide, part)
+                # A crop hides pixels only on screen: the full image is still in ppt/media/.
+                media = parents = None
+                for src in root.iter('{%s}srcRect' % self.NS['a']):
+                    crop = {k: src.get(k) for k in ('l', 't', 'r', 'b') if src.get(k) not in (None, '', '0')}
+                    if not crop:
+                        continue
+                    if media is None:
+                        media = self._privacy_slide_media(zf, part)
+                        parents = {child: el for el in root.iter() for child in el}
+                    parent = parents.get(src)
+                    blip = parent.find('a:blip', self.NS) if parent is not None else None
+                    rid = blip.get('{%s}embed' % self.NS['r']) if blip is not None else None
+                    target = media.get(rid, rid or 'unknown image')
+                    add('PRIVACY_CROPPED_MEDIA',
+                        'picture cropped on the slide — a crop is not de-identification; '
+                        'the hidden part is still in the file',
+                        f"{target} crop " + ','.join(f'{k}={v}' for k, v in crop.items()),
+                        slide, part)
                 for el in root.iter():
                     if not el.tag.endswith('}cNvPr'):
                         continue
@@ -351,7 +451,7 @@ class PresentationValidator:
                     root = ET.fromstring(zf.read(part))
                 except (ET.ParseError, KeyError):
                     continue
-                scan_text(' '.join(t.text or '' for t in root.iter('{%s}t' % self.NS['a'])), None, part)
+                scan_text(paragraph_text(root), None, part)
 
             if 'docProps/core.xml' in names:
                 try:
@@ -385,11 +485,23 @@ class PresentationValidator:
                     add('PRIVACY_IMAGE_OVERLAY_RISK',
                         'TIFF image — typical export of fluoroscopy/DICOM; burned-in overlay text may be present, hidden or fully visible depending on the renderer',
                         part=part)
+
+                def screen_capture(size):
+                    if size and tuple(size) in self.PRIVACY_SCREEN_SIZES:
+                        add('PRIVACY_SCREEN_CAPTURE',
+                            'image is a common screen resolution — a screenshot (PACS/hospital system) '
+                            'may carry names, IDs or dates outside the area shown on the slide',
+                            f'{size[0]}x{size[1]}', part=part)
+
+                size = self._image_pixel_size(zf, part)
+                screen_capture(size)
                 if not has_pil:
                     continue
                 try:
                     import io
                     with Image.open(io.BytesIO(zf.read(part))) as im:
+                        if size is None:
+                            screen_capture(im.size)
                         if im.mode in ('I;16', 'I;16B', 'I;16L', 'I', 'F'):
                             add('PRIVACY_IMAGE_HIGH_BIT_DEPTH',
                                 f'{im.mode} image — an overlay may be hidden OR fully visible depending on the renderer; '
@@ -667,8 +779,9 @@ Validation checks:
     parser.add_argument(
         '--privacy',
         action='store_true',
-        help='Scan the package for patient identifiers (initials, ID numbers, shape names, '
-             'alt text, metadata, high-bit-depth/TIFF images); review items, never an exit-code failure'
+        help='Scan the package for patient identifiers (initials, ID numbers, name + record '
+             'number, shape names, alt text, metadata, high-bit-depth/TIFF images, cropped '
+             'pictures, screen-sized images); review items, never an exit-code failure'
     )
 
     parser.add_argument(
