@@ -78,6 +78,13 @@ because the asset check refuses paths outside the manifest's folder) and the cop
 same `stamp` to every sub-agent of the job. `input/` is never written. Each new file pushes the
 earlier versions of the same document into `<ext>/yedekler/` (1.23.0; per document since 1.24.0 —
 another deck in the folder is never moved) — a previous deck is found there, not overwritten.
+**Exception — a deck the user is co-editing (#992, 2026-11-25):** once the user has opened and
+saved a delivered deck in PowerPoint, a small change (text, one slide's format, removing an
+element) is written into that same file in place, with no new stamp: check that it is not locked,
+copy it to scratch, edit and verify the copy, re-hash the original to confirm the user did not
+save in the meantime, then overwrite it. A rebuild or a new deck still gets a new stamped file.
+Why: three stamped versions in one hour forked the user's own edits, a backup move failed on the
+open file, and the user said "yeni dosya oluşturma mevcut dosyayı güncelle".
 
 ### 3. Read the material
 
@@ -157,6 +164,11 @@ the poster agent renders exact text and will refuse anything unapproved.
   issues, `designer_handoff`. If it returns `blocked: pptx skill not installed`, relay the
   fix line to the user verbatim — the skill is a machine-level dependency (README →
   Requirements).
+  The brief states the user's font floors as numbers (titles and body, read from their standing
+  rule, else `journalsunum-r-tasarim.md` §2), and says that **panel labels, arrow legends and
+  on-image captions are body text** under that floor; only a source ("Kaynak:") line, the
+  references slide and the slide-number chip may be smaller (#991, 2026-11-25: labels briefed at
+  18 pt to match older decks against a 24 pt rule; the user caught it).
   - **`designer_handoff: opened`** → PowerPoint is on the user's screen with the Designer
     ("Tasarımcı") pane open on the finished deck. Tell them so, in one line: pick a design per
     slide, **save**, come back. Ask (`AskUserQuestion`: *bitti / vazgeç / şimdi değil*).
@@ -180,6 +192,11 @@ what was fixed · visual pass — through PowerPoint, through LibreOffice, or sk
 why · package/layout audits · PDF export), the Designer hand-off state, what remains manual,
 and the practice minimum from the advisor. Offer the next step in the same line: a critique
 pass on the rendered deck, the poster's PDF / print proof, or a lightning version.
+
+Before a deck the user has saved in PowerPoint is reported as delivered, strip
+`ppt/changesInfos/*` (with its relationship and `[Content_Types].xml` override) and blank
+`dc:creator` / `cp:lastModifiedBy`: PowerPoint re-adds the editor's name and account id there on
+every save, and the privacy scan does not list them (#994, 2026-11-25).
 
 ## Critique mode
 

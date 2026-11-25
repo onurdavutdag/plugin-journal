@@ -31,6 +31,9 @@ visual element; text supports, visuals lead.
 | Caption / citation | 14 pt | 16–20 pt |
 | Footer | 10 pt | 10–12 pt |
 
+A user's standing size floor replaces this table's minimums. Under such a floor, figure panel
+labels and arrow legends count as **body**, not as captions (#991, 2026-11-25).
+
 Sans-serif only (Arial, Calibri, Helvetica, Segoe UI); no script, decorative or condensed
 faces; no italics or underline for emphasis (bold or colour instead); no ALL CAPS in body.
 Left-align body text, centre titles and short key messages, never justify. Lines ≤ 50–60

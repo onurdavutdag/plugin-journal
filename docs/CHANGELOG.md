@@ -1149,3 +1149,12 @@ maintenance note, oldest first). New entries are appended here, not to CLAUDE.md
 > `journalpeerreview` quick pre-send list gains the same item. On 2026-11-07 an "EN FINAL" manuscript still
 > carried the Turkish flow chart as Figure 1. Staged 2026-11-07, installed 2026-11-10 on the owner's
 > "Evet, kur". Version 1.34.2._
+>
+> _Last update: 2026-11-25 — `journalsunum` deck rules from the board-exam case decks (#991, #992, #994):
+> the render brief carries the user's font floors, and panel labels, arrow legends and on-image captions count
+> as body text (labels had been briefed at 18 pt against a 24 pt rule); a deck the user co-edits in
+> PowerPoint gets small changes in place (lock check, scratch copy, verify, re-hash, overwrite) instead of
+> a new stamped file; before delivery `ppt/changesInfos/*` is stripped and creator/lastModifiedBy blanked,
+> because PowerPoint re-adds the editor's name on every save. `journalsunum-r-tasarim.md` §2 notes that
+> a user floor replaces the table minimums. Staged and installed 2026-11-25 on the owner's "Evet, kur".
+> Version 1.34.4._
