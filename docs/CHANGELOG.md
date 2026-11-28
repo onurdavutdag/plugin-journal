@@ -1170,3 +1170,11 @@ maintenance note, oldest first). New entries are appended here, not to CLAUDE.md
 > "vd.", "Dr.", "Prof.", "Preop.", "Postop." do not end a sentence). Why: the defence deck's notes were 3–6
 > long sentences in one paragraph at the default size, unreadable in presenter view mid-talk; the same
 > conversion on that 57-slide deck matched all 49 notes. Version 1.35.0._
+
+> _Last update: 2026-11-29 — observations #1018 and #1020 installed on the user's order (skillgozlemci close, C2
+> defence deck). **journalsunum** SKILL.md (figure content pass): a number printed inside a thesis figure is the
+> example case's value — re-typed labels carry the thesis mean ± SD on results/conclusion slides and the name only on
+> method slides; a font size the user states for one slide is the deck-wide floor (#1020, #1018).
+> `journalsunum-r-tasarim.md` §2: this user's floor is 28 pt for body, cells, figure labels and flow-chart boxes.
+> Why: slide labels showed "E-MLA: 7,3°" beside "Salınım 16,6 ± 11,9°", and after "28 puntodan ufaktır" on one slide
+> the next fifteen slides were still built at 24 pt. Version 1.35.1._

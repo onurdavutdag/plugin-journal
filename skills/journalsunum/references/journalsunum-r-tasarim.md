@@ -32,7 +32,10 @@ visual element; text supports, visuals lead.
 | Footer | 10 pt | 10–12 pt |
 
 A user's standing size floor replaces this table's minimums. Under such a floor, figure panel
-labels and arrow legends count as **body**, not as captions (#991, 2026-11-25).
+labels and arrow legends count as **body**, not as captions (#991, 2026-11-25). For the C2/journal
+user that floor is **28 pt** since 2026-11-29 (body, table cells, figure labels, flow-chart boxes; titles
+≥ 44 pt; only the "Kaynak:" line under a figure and the references slides exempt), and a size the user
+states for one slide applies to every slide (#1018).
 
 Sans-serif only (Arial, Calibri, Helvetica, Segoe UI); no script, decorative or condensed
 faces; no italics or underline for emphasis (bold or colour instead); no ALL CAPS in body.

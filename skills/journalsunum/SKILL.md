@@ -95,7 +95,12 @@ will need a reference on a slide. A manuscript or thesis figure that will be reu
 in a video gets journalpeerreview's **figure content pass** first (Stage 5): open the image, check its
 burned-in labels against the text's abbreviations and its printed or drawn measurements against
 Results. A mismatch goes back to the author before the figure goes on a slide, because on screen it
-reaches the jury (#414, 2026-10-04).
+reaches the jury (#414, 2026-10-04). A number printed inside such a figure is the **example case's**
+value unless its caption says otherwise: when its labels are re-typed on a slide, a results or
+conclusion slide carries the thesis mean ± SD read from the text and a method slide carries the name
+only — a slide never shows two values for one variable (#1020, 2026-11-29: "E-MLA: 7,3°" stood beside
+"Salınım 16,6 ± 11,9°"). A font size the user states in feedback on one slide is the deck-wide floor:
+update the brief's constants and re-scan every slide before the next edit (#1018).
 
 **The user's own clinical photos (any mode, not only Draft-deck)** go through a photo-set pass
 before the outline (#817, 2026-11-03):
