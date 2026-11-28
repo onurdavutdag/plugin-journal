@@ -92,7 +92,11 @@ not deleted; the JSON's `yedeklenen` lists them. Other decks in the folder are n
    `new pptxgen()` per file, `pres.layout` set before any slide, `LAYOUT_WIDE` (13.3 × 7.5 in)
    unless the user's template dictates 4:3. Every content slide: visual placed first, then ≤ 4 bullets with
    `bullet: true` per item and `breakLine: true` on all but the last, then
-   `slide.addNotes(...)` with the speaker note the outline carries. Slide numbers on every
+   `slide.addNotes(...)` with the speaker note the outline carries, laid out as
+   `journalsunum-r-yapi.md` §7 says: `Konuşma`, one `• ` bullet per sentence, an empty line,
+   `Kaynaklar` with `N. madde:` lines — never a paragraph. pptxgenjs writes notes as plain text,
+   so after the build (and on every edit-path deck) run `journalsunum_notmaddele.py` on the
+   saved file; it sets the 18 pt / 12 pt sizes and splits any paragraph left over. Slide numbers on every
    content slide. Charts through `addChart()` with title, data labels and the palette; never
    a rendered image of a chart PowerPoint can draw natively.
 3. **Citations:** print the strings the skill handed you, verbatim, as a 14–16 pt line at

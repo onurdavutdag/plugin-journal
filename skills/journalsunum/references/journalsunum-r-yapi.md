@@ -110,6 +110,25 @@ into the next slide, and for a figure the "set-up / pattern / finding / statisti
 Notes are where detail lives that the slide must not show (exact p-values, the full CI list,
 the caveat you will say aloud). Backup slides carry a note naming the question they answer.
 
+**Layout — the presenter reads notes at a glance, mid-talk (user rule, 2026-11-28).** A note is
+never a paragraph. It has two blocks:
+
+```
+Konuşma                       ← 18 pt, bold heading
+• one sentence or one clause per line   ← 18 pt, "• " prefix, 6 pt after
+• …
+                              ← empty line
+Kaynaklar                     ← 12 pt, bold heading
+1. madde: <author year, page / Tez, Bölüm x>   ← 12 pt, one line per bullet
+Görsel: <figure source>
+```
+
+A sentence joined with ";" is two bullets, each ending with a period and each repeating that
+sentence's source. The wording stays the approved text — the layout is what changes. An
+existing deck whose notes are paragraphs is converted with `scripts/journalsunum_notmaddele.py`
+(dry run first; a slide whose sentence count and source-line count differ is skipped and listed,
+never guessed).
+
 ## 8. Checklist before the outline goes to the user
 
 - [ ] Clear arc hook → context → gap → approach → results → implications → closure

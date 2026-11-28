@@ -1158,3 +1158,15 @@ maintenance note, oldest first). New entries are appended here, not to CLAUDE.md
 > because PowerPoint re-adds the editor's name on every save. `journalsunum-r-tasarim.md` §2 notes that
 > a user floor replaces the table minimums. Staged and installed 2026-11-25 on the owner's "Evet, kur".
 > Version 1.34.4._
+
+> _Last update: 2026-11-28 — speaker-note layout, on the user's order during the C2 defence-deck rework
+> ("sunucu notlarını okuması zor olmuş. onları madde madde yaz ve sunucu kolaylıkla okuyabilecek şekilde yaz
+> … sunum skili bu şekilde oluştursun"). **journalsunum**: `journalsunum-r-yapi.md` §7 fixes the note layout —
+> `Konuşma` heading, one `• ` sentence or clause per line at 18 pt, an empty line, `Kaynaklar` with one
+> `N. madde:` source line per bullet at 12 pt; SKILL.md step 6 asks the outline for notes in that shape;
+> `journalsunum-s-pptx` writes them so and runs the new `journalsunum_notmaddele.py` after every build or edit.
+> The script converts paragraph notes of any deck without rewording (dry run by default, `--apply` in place;
+> a note whose sentence count differs from its "N. cümle:" lines is skipped and listed, exit 1; "ve ark.",
+> "vd.", "Dr.", "Prof.", "Preop.", "Postop." do not end a sentence). Why: the defence deck's notes were 3–6
+> long sentences in one paragraph at the default size, unreadable in presenter view mid-talk; the same
+> conversion on that 57-slide deck matched all 49 notes. Version 1.35.0._
