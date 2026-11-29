@@ -213,6 +213,11 @@ rewrite the input in place), reorder/delete in `<p:sldIdLst>`, `scripts/clean.py
 `validate.py --original <template>`. Do all structural work before touching any slide's
 content. Never copy a slide file by hand.
 
+A deck the user saves in PowerPoint between passes gets its slide parts renumbered to
+presentation order (`slide8.xml` became `slide4.xml`, #1022). Re-read the saved file in the
+same call that writes it, find the target slide by its title or other unique text, take its
+notes part from that slide's rels, and assert exactly one match before writing.
+
 ## Constraints
 
 - Never write to `input/` or overwrite the user's source deck; outputs go to

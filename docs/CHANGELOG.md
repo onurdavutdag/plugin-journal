@@ -1196,3 +1196,16 @@ maintenance note, oldest first). New entries are appended here, not to CLAUDE.md
 > - HU, angles and distances are never measured from screenshots.
 > Why: the advisor's review of five case decks returned about 25 corrections, and each one was one of these rules.
 > Version 1.35.2._
+
+> _Last update: 2026-11-29. Observations #1022 and #1024 installed on the user's order ("Evet, kur" at session close; board-exam measurement slides).
+> - **journalsunum-s-pptx** edit path: a deck the user saved in PowerPoint has its slide parts renumbered to
+>   presentation order, so the target slide is found by its title text, its notes part comes from the slide's rels, and
+>   exactly one match is asserted before writing.
+>   Why: a notes script aimed at `slide8.xml` after a user save; that part now held a different slide.
+> - **journalsunum** `journalsunum-r-konusma.md` §4 "Quantities from images":
+>   - A value the PACS viewer prints on the image may be read and credited to the exam.
+>   - Each drawn line is checked against its definition's landmarks before it reaches a slide (Chamberlain and
+>     McGregor end at the dens tip).
+>   - A screenshot in the wrong window is re-captured, never enhanced.
+>   Why: the user's "Chamberlain" perpendiculars ended at the tonsil, and a brain-window CT had clipped bone.
+> Version 1.35.3._

@@ -144,7 +144,7 @@ outcome → teaching points, 10–20 minutes; the teaching points are the conclu
   - Write "GKS: 15".
   - Put each comorbidity on its own bullet.
   - In speech, round a size ("yaklaşık 5 cm çapında"); keep the three-axis mm figure out of the spoken line.
-- **Quantities from images.** HU, angles and distances are measured on the DICOM or with a PACS ROI. They are never read from PNG/JPG screenshots, whose grey levels depend on the display window. Say so and offer the measurement route instead of estimating.
+- **Quantities from images.** HU, angles and distances are measured on the DICOM or with a PACS ROI. They are never read from PNG/JPG screenshots, whose grey levels depend on the display window. Say so and offer the measurement route instead of estimating. (#1024) A value the viewer prints on the image (ROI mean, angle label, line length) is the user's measurement: it may be read, and it is credited to the exam and its date. Before it goes on a slide, check where the drawn line ends against the definition's landmarks: Chamberlain and McGregor end at the dens tip; McRae runs basion–opisthion, with the tonsil tip below it; Cobb lines follow the endplates. A mismatch is told to the user and kept off the slide. A screenshot taken in the wrong window (bone clipped in a brain window) cannot be re-windowed: ask for a re-capture in the named window (bone, about W 2000 / L 400–500).
 
 **Surgical technique atlas ("Nasıl Yapıyorum" / how I do it):** a step-by-step deck the surgeon
 reviews before operating and may show to residents. Budget from the §1 row for its duration. The
