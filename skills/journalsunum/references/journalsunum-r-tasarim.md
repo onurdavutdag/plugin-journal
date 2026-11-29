@@ -123,6 +123,29 @@ A journal figure is dense for study; a slide figure is clear for five seconds.
   background colour rather than scaling it into the frame. Dragging a corner preserves a wrong
   ratio; it never repairs one — an exact size, or Format > Size > Reset, does.
 
+## 5b. Results and discussion slides (the journal user's house style, #1026)
+
+Set by the user's slide-by-slide corrections on a thesis-defence deck (2026-11-29/30); build new
+decks this way from the start:
+- **Bullet = "Label → value"**, one line each (measure it; no wrap): "Orta hattan uzaklık → 20,9 mm".
+  A paired value goes on the next line of the same bullet ("En medial uzunluk → 36,2 mm").
+- **No ± on the slide face.** Mean only; SD, the statistical test (paired t-test for two measurements
+  of the same unit, independent t-test for groups, and so on — read from the thesis Methods) and every
+  non-significant comparison with its p live in the speaker notes. A significant p sits inline as a
+  highlighted run ("Oblik genişlik → 5,4 mm **p<0,001**").
+- **No abbreviations on the slide face** — the full Turkish term ("Aksiyel genişlik", "İdeal vida
+  uzunluğu", "Yüksek yerleşimli vertebral arter"); the notes may keep them. Point labels on an image
+  (PO, AM, C) are fine.
+- **At most six bullets**; split into "… I / II" instead of shrinking the type.
+- **Each bullet's click changes the figure:** the matching measurement line thickens, the other parts
+  stay faint (~35 % opacity); no value box on the image when the bullet already states the value.
+- **Discussion:** "Çalışmamız", never "Bu çalışma"; our finding first, then each literature finding on
+  its own click beside it; one plain claim per notes bullet — a sentence the presenter cannot follow,
+  the audience cannot either.
+- **No dashboard styling:** number tiles, "vs" discs and p pills read as AI-made and were rejected;
+  plain bullets instead. Flow charts, a small card beside a flow chart and anatomical schematics are
+  accepted.
+
 ## 6. Accessibility and the recorded-talk test
 
 High contrast, ≥ 18 pt, no meaning carried by colour alone, one concept per slide,

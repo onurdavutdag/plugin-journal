@@ -218,6 +218,18 @@ presentation order (`slide8.xml` became `slide4.xml`, #1022). Re-read the saved 
 same call that writes it, find the target slide by its title or other unique text, take its
 notes part from that slide's rels, and assert exactly one match before writing.
 
+**Direct slide-XML edits (in-place rounds on a deck the user keeps saving, #1027).** Edit a copy,
+never the open file. Before writing back: the deck's mtime equals the value read when the copy was
+taken (File.Copy keeps the source's time), no `~$` lock, no PowerPoint window on it. A deleted shape
+takes every `p:spTgt` and `p:bldP` that names it with it — a dangling `p:bldP` makes PowerPoint
+refuse the file although the XML parses; assert no reference remains. A shape inside a `p:grpSp`
+cannot carry its own animation: put a top-level copy exactly over it (absolute box from the group's
+off/ext/chOff/chExt) and animate the copy. Write zip members by name (`writestr(name, data,
+compress_type=…)`), never with a `ZipInfo` reused from the source archive. Then open the result once
+through `office_kopru.py render`/`check` and read the click order back from
+`TimeLine.MainSequence` before the write-back. Results/discussion slides follow
+`journalsunum-r-tasarim.md` §5b.
+
 ## Constraints
 
 - Never write to `input/` or overwrite the user's source deck; outputs go to

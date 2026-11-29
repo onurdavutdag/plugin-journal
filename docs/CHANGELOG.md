@@ -1209,3 +1209,18 @@ maintenance note, oldest first). New entries are appended here, not to CLAUDE.md
 >   - A screenshot in the wrong window is re-captured, never enhanced.
 >   Why: the user's "Chamberlain" perpendiculars ended at the tonsil, and a brain-window CT had clipped bone.
 > Version 1.35.3._
+
+> _Last update: 2026-11-30. Observations #1026 and #1027 installed on the user's order ("Evet, kur" at session close; C2 thesis-defence deck, second rework round).
+> - **journalsunum** `journalsunum-r-tasarim.md` new §5b "Results and discussion slides" (the user's house style):
+>   - Bullets are "Label → value", one line each; a paired value goes on the next line of the same bullet.
+>   - No ± on the slide face; SD, the statistical test and non-significant comparisons live in the notes.
+>   - No abbreviations on the slide face; at most six bullets, split into I/II instead of shrinking.
+>   - Each bullet's click emphasises its figure part; no value box on the image when the bullet states it.
+>   - Discussion says "Çalışmamız"; our finding first, then each literature finding on its own click.
+>   - No dashboard styling (number tiles, "vs" discs, p pills).
+>   Why: the user corrected these one slide at a time on about a dozen slides and asked for them to become skill lessons.
+> - **journalsunum-s-pptx** edit path, "Direct slide-XML edits": write back only when the deck's mtime still equals the
+>   value read at copy time; delete a shape with every p:spTgt and p:bldP naming it; animate a grouped child through a
+>   top-level copy; write zip members by name; open the result through office_kopru before the write-back.
+>   Why: a dangling p:bldP made PowerPoint refuse a file that parsed, and a reused ZipInfo broke a preview build.
+> Version 1.35.4._

@@ -425,6 +425,10 @@ parses as a list). The body is written as instructions **to Claude**, per
   rules. They cover: no "Preop." before the operation slide; BT before MRG; postop timing in titles; the operation
   name as the title; findings before diagnosis; the clinician's register; WHO subtype; numbers for "progresyon";
   AOSpine for trauma; and no HU or distances from screenshots.
+- **Results/discussion house style + XML edit traps (1.35.4, #1026, #1027):** `journalsunum-r-tasarim.md` §5b —
+  "Label → value" one-line bullets, no ± on the slide (SD + test in notes), no abbreviations, ≤ 6 bullets, the click
+  emphasises the figure part, "Çalışmamız", no dashboard tiles; `journalsunum-s-pptx` edit path adds the direct
+  slide-XML checklist (mtime/lock gate, dangling `p:bldP`, grouped-child animation via a top-level copy).
 
 ---
 
