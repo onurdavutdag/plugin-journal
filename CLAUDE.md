@@ -421,6 +421,10 @@ parses as a list). The body is written as instructions **to Claude**, per
   go through a photo-set pass before the outline (HEIC → jpg, contact sheets, face crops, circular mask
   on fluoroscopy-monitor frames, tray/label check, doubtful items shown, de-identified copies under
   `<outputs_dir>/jpg/`); `journalsunum-r-konusma.md` §4 adds the "Nasıl Yapıyorum" technique-atlas type.
+- **Case-presentation content rules (1.35.2, #1021):** `journalsunum-r-konusma.md` §4 holds the advisor's case-deck
+  rules. They cover: no "Preop." before the operation slide; BT before MRG; postop timing in titles; the operation
+  name as the title; findings before diagnosis; the clinician's register; WHO subtype; numbers for "progresyon";
+  AOSpine for trauma; and no HU or distances from screenshots.
 
 ---
 

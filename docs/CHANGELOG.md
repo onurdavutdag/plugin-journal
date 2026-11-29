@@ -1178,3 +1178,21 @@ maintenance note, oldest first). New entries are appended here, not to CLAUDE.md
 > `journalsunum-r-tasarim.md` §2: this user's floor is 28 pt for body, cells, figure labels and flow-chart boxes.
 > Why: slide labels showed "E-MLA: 7,3°" beside "Salınım 16,6 ± 11,9°", and after "28 puntodan ufaktır" on one slide
 > the next fifteen slides were still built at 24 pt. Version 1.35.1._
+
+> _Last update: 2026-11-29. Observation #1021 installed on the user's order ("evet kur"; board-exam case decks).
+> **journalsunum** `journalsunum-r-konusma.md` §4 gains a "Case presentation — clinical content rules" block:
+> - The timeline is told from the audience's seat: no "Preop." before the operation slide, and the discharge slide
+>   comes before late follow-up imaging.
+> - BT comes before MRG.
+> - Every postop image carries its timing in the title. The interval is computed from the epikriz operation date and
+>   the PACS exam date; the same-day postop CT dates the operation when there is no epikriz.
+> - The operation slide is titled with the epikriz "Ameliyat Adı".
+> - Findings come before the diagnosis ("… ile uyumludur").
+> - The wording is the clinician's register (şift, a named location, Koronal).
+> - Pathology gives the WHO subtype and grade.
+> - "Takipte progresyon" carries numbers.
+> - Trauma cases get an AOSpine classification with its reasoning in the notes.
+> - Abbreviations are spelled out, "GKS: 15" takes a colon, and spoken sizes are rounded.
+> - HU, angles and distances are never measured from screenshots.
+> Why: the advisor's review of five case decks returned about 25 corrections, and each one was one of these rules.
+> Version 1.35.2._

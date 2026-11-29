@@ -129,6 +129,23 @@ interruptions and use checkpoint questions ("does this make sense so far?").
 **Case presentation (olgu sunumu):** presentation → differential → workup → management →
 outcome → teaching points, 10–20 minutes; the teaching points are the conclusion slide.
 
+**Case presentation — clinical content rules.** These come from a neurosurgery board-exam advisor's corrections to five case decks (#1021, 2026-11-29). Apply them when the outline is built, not after review.
+- **Timeline from the audience's seat.** Nothing may reveal a later event before the talk reaches it. Imaging shown before the operation slide has no "Preop." in its title, labels or notes: write "Görüntüleme", "BT", "MRG", "BT - Sagittal". "Postop." starts only after the operation slide. Slides follow the patient's timeline, so the hospital course and discharge (Sonuç) come before a late follow-up image.
+- **Imaging order.** Within the preop block and within the postop block, BT comes before MRG. This holds both for whole slides and for panels on a shared slide.
+- **Every postop image states its timing** in the slide title: "Postop. 3. gün MRG", "Postop. 6 ay MRG", "Postop. 4 yıl 7 ay MRG". On a slide that mixes modalities, name each one: "Erken Postop. BT, Postop. 3. gün MRG". Compute the interval from the operation date (epikriz "Ameliyat Bilgileri") and the exam date (PACS header of the source screenshot). When no epikriz exists, the same-day postop CT dates the operation (the user's clinic practice). An interval with no source is asked for, never guessed.
+- **The operation slide's title is the operation name**, taken from the epikriz "Ameliyat Adı" field (e.g. "Chiari Dekompresyonu + Duraplasti"). It is never a bare date. The date goes in the notes.
+- **Findings before diagnosis.** An imaging note states what is seen, with numbers, and only then the diagnosis as "bu görünüm X ile uyumludur". For example: tonsils herniated through the foramen magnum by 12 mm, syrinx. Never write "X malformasyonu izleniyor". The same rule holds for a slide bullet such as "MRG: …".
+- **The clinician's register, not a translation or the report's wording.** Write "orta hat şifti", not "kayması". Name an anatomic location (konveksite, parasagittal) instead of "yüksek frontal". Write "boynun sağında ağrı", not "sağ boyun ağrısı". Write "Koronal", not "Coronal". When the radiology report uses a phrase the advisor would reject, rewrite it and keep the report's number.
+- **Pathology gives the WHO subtype and grade from the report** ("Fibröz menenjiom, DSÖ derece 1"), never a word like "tipik". Ki-67 and similar values go in the notes.
+- **A process word carries its numbers.** "Takipte progresyon" becomes size then → now over the interval, plus any new symptom. When the source lacks the first measurement, ask the user to read it from the hospital system.
+- **A trauma case carries its classification**, for spine AOSpine TL: level + morphology (A0–A4 by endplates and posterior wall; B and C by tension band and translation), PLC status, N, and M. The reasoning goes in the notes: which endplates are broken, on which view, and the posterior wall and canal compromise. The classification must justify the treatment chosen.
+- **Small items.**
+  - Spell out an abbreviation a jury may not share ("koroner arter hastalığı", not "KAH").
+  - Write "GKS: 15".
+  - Put each comorbidity on its own bullet.
+  - In speech, round a size ("yaklaşık 5 cm çapında"); keep the three-axis mm figure out of the spoken line.
+- **Quantities from images.** HU, angles and distances are measured on the DICOM or with a PACS ROI. They are never read from PNG/JPG screenshots, whose grey levels depend on the display window. Say so and offer the measurement route instead of estimating.
+
 **Surgical technique atlas ("Nasıl Yapıyorum" / how I do it):** a step-by-step deck the surgeon
 reviews before operating and may show to residents. Budget from the §1 row for its duration. The
 operative steps take the Results share (40–50 %), one step per slide, each carrying the surgeon's
