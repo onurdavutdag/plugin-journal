@@ -42,7 +42,7 @@ one slide; it is a selection.
 | Discussion ¶2–3 (prior work) | Comparison slide | 2–3 studies, a table or a forest-style layout, cited on the slide. |
 | Limitations | Limitations slide | Always present, honest, 3–5 items; in a defence, comprehensive. |
 | Conclusion | Take-home slide | 3–5 complete, memorable sentences — claims, not headings. |
-| References | Reference strings on the slides that use them + optional closing list | Strings come from `journal-s-zotero` (see the skill); the deck never renders a bibliography by itself. |
+| References | Reference strings on the slides that use them; a closing list only when the user asks (2026-12-01: the user deleted the closing Kaynaklar slides) | Strings come from `journal-s-zotero` (see the skill); the deck never renders a bibliography by itself. |
 | Acknowledgements, funding | Acknowledgement slide | 15–30 s. Grant numbers, collaborators, participants. |
 | — | Final slide | "Questions?", contact, QR to the paper/preprint, one key visual. **Never** end on a references wall. |
 
@@ -110,24 +110,22 @@ into the next slide, and for a figure the "set-up / pattern / finding / statisti
 Notes are where detail lives that the slide must not show (exact p-values, the full CI list,
 the caveat you will say aloud). Backup slides carry a note naming the question they answer.
 
-**Layout — the presenter reads notes at a glance, mid-talk (user rule, 2026-11-28).** A note is
-never a paragraph. It has two blocks:
+**Layout — the presenter reads notes at a glance, mid-talk (user rules, 2026-11-28 and
+2026-12-01).** A note is never a paragraph, and it carries no heading and no source block:
 
 ```
-Konuşma                       ← 18 pt, bold heading
 • one sentence or one clause per line   ← 18 pt, "• " prefix, 6 pt after
 • …
-                              ← empty line
-Kaynaklar                     ← 12 pt, bold heading
-1. madde: <author year, page / Tez, Bölüm x>   ← 12 pt, one line per bullet
-Görsel: <figure source>
 ```
 
-A sentence joined with ";" is two bullets, each ending with a period and each repeating that
-sentence's source. The wording stays the approved text — the layout is what changes. An
-existing deck whose notes are paragraphs is converted with `scripts/journalsunum_notmaddele.py`
-(dry run first; a slide whose sentence count and source-line count differ is skipped and listed,
-never guessed).
+No `Konuşma` heading and no `Kaynaklar` / `N. madde:` lines in the deck: on 2026-12-01 the user
+removed both from a finished defence deck as marks that "show it was made by AI". The source of
+each sentence stays in the approved outline (and the evidence packet), where the user checks it
+before the build. A sentence joined with ";" is two bullets, each ending with a period. The
+wording stays the approved text — the layout is what changes. An existing deck whose notes are
+paragraphs, or still carry the old heading/source blocks, is converted with
+`scripts/journalsunum_notmaddele.py` (dry run first). `--with-sources` keeps the old
+`Konuşma` / `Kaynaklar` layout for a user who asks for sources in the notes.
 
 ## 8. Checklist before the outline goes to the user
 

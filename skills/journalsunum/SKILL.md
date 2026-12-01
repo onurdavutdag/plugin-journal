@@ -150,8 +150,9 @@ citation slots, reminders, practice minimum (+ critique). Do not restate the con
 Write the outline in the user's language and voice: for every slide — number · title · the
 one message · body text (≤ 4 bullets, ≤ 8 words each) · the visual (which figure/table,
 simplified how) · speaker note (the sentence the slide exists to say + the transition, written
-as `Konuşma` bullets — one sentence per `• ` line, never a paragraph — then `Kaynaklar` with one
-`N. madde:` source line per bullet; layout in `journalsunum-r-yapi.md` §7) ·
+as bare `• ` bullets — one sentence per line, never a paragraph; the source of each sentence is
+listed beside it in the OUTLINE only, never written into the deck's notes; layout in
+`journalsunum-r-yapi.md` §7) ·
 citation strings to print. Backup slides after the last slide, each with the question it
 answers. Apply the user's global number/percentage/p-value format (TR comma and `%`
 before, EN period and `%` after).

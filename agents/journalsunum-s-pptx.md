@@ -93,14 +93,17 @@ not deleted; the JSON's `yedeklenen` lists them. Other decks in the folder are n
    unless the user's template dictates 4:3. Every content slide: visual placed first, then ≤ 4 bullets with
    `bullet: true` per item and `breakLine: true` on all but the last, then
    `slide.addNotes(...)` with the speaker note the outline carries, laid out as
-   `journalsunum-r-yapi.md` §7 says: `Konuşma`, one `• ` bullet per sentence, an empty line,
-   `Kaynaklar` with `N. madde:` lines — never a paragraph. pptxgenjs writes notes as plain text,
-   so after the build (and on every edit-path deck) run `journalsunum_notmaddele.py` on the
-   saved file; it sets the 18 pt / 12 pt sizes and splits any paragraph left over. Slide numbers on every
+   `journalsunum-r-yapi.md` §7 says: one `• ` bullet per sentence, no heading, no source
+   lines — never a paragraph. pptxgenjs writes notes as plain text, so after the build (and on
+   every edit-path deck) run `journalsunum_notmaddele.py` on the saved file; it sets the 18 pt
+   size, splits any paragraph left over and strips an old `Konuşma` / `Kaynaklar` layout.
+   Inserting a paragraph into a text box that is animated by paragraph makes PowerPoint add an
+   effect for it by itself: after any such edit read `MainSequence` back (shape, paragraph,
+   trigger, exit) and delete the duplicate before saving (2026-12-01). Slide numbers on every
    content slide. Charts through `addChart()` with title, data labels and the palette; never
    a rendered image of a chart PowerPoint can draw natively.
 3. **Citations:** print the strings the skill handed you, verbatim, as a 14–16 pt line at
-   the slide's foot or in the closing "Kaynaklar" slide when the skill asked for one. You
+   the slide's foot, or in a closing "Kaynaklar" slide only when the user asked for one. You
    never compose, shorten or invent a reference.
 4. **Run it.** `node "<generator path>"`. If `require('pptxgenjs')` fails:
    try `NODE_PATH=$(npm root -g) node …`; if that fails too,

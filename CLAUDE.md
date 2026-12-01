@@ -413,9 +413,10 @@ parses as a list). The body is written as instructions **to Claude**, per
   accession number the scan cannot see — that heuristic is not implemented).
   Separately, `journalsunum-s-pptx` sets `PYTHONUTF8=1` on the pptx skill's Python scripts —
   `validate.py` otherwise fails on Turkish slide XML under cp1252 (observations 162–164).
-- **Speaker-note layout (1.35.0, user rule 2026-11-28):** notes are never a paragraph — `Konuşma` with one
-  `• ` sentence per line (18 pt), then `Kaynaklar` with one `N. madde:` source line per bullet (12 pt)
-  (`journalsunum-r-yapi.md` §7); `journalsunum_notmaddele.py` applies it to any deck.
+- **Speaker-note layout (1.35.0, user rule 2026-11-28; bare since 1.36.0, 2026-12-01):** notes are never a
+  paragraph — one `• ` sentence per line (18 pt), no `Konuşma` heading, no `Kaynaklar` block; sources live in the
+  outline only, and no closing reference slides unless asked (`journalsunum-r-yapi.md` §7);
+  `journalsunum_notmaddele.py` applies it to any deck (`--with-sources` keeps the old layout).
 - **Clinical photos + technique atlas (1.33.5, #816, #817):** step 2 calls the workspace resolver with
   `--no-scaffold` (no journal-profile folders beside the user's files); the user's own clinical photos
   go through a photo-set pass before the outline (HEIC → jpg, contact sheets, face crops, circular mask

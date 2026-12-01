@@ -1234,3 +1234,16 @@ maintenance note, oldest first). New entries are appended here, not to CLAUDE.md
 >   submitted paper changes only when the user names that file, asked as its own yes/no, never bundled with the deck change.
 >   Why: a bundled "thesis and deck" offer plus a one-word "işle" edited a final thesis that the user then had reverted.
 > Version 1.35.5._
+
+> _Last update: 2026-12-02. Observations #1040 and #1042 installed on the user's order ("Evet, kur" at session close; C2 thesis-defence deck final round).
+> - **journalsunum** speaker notes are bare 18 pt `• ` bullets: no `Konuşma` heading, no `Kaynaklar` / `N. madde:` block;
+>   the source of each sentence stays in the outline only; no closing reference slides unless the user asks
+>   (`journalsunum-r-yapi.md` §7 and its references row, SKILL.md outline line, `journalsunum-s-pptx` build step and
+>   citation line, CLAUDE.md §4.5). `journalsunum_notmaddele.py` now writes bare bullets by default, strips the old layout
+>   and is idempotent; `--with-sources` keeps the 1.35.0 layout.
+>   Why: on 2026-12-01 the user removed both blocks and the four closing Kaynaklar slides from a finished defence deck
+>   as marks that "show it was made by AI".
+> - **journalsunum-s-pptx**: inserting a paragraph into a text box animated by paragraph makes PowerPoint add an effect
+>   for it by itself; read `MainSequence` back after such an edit and delete the duplicate.
+>   Why: the auto-added effect moved two With-Previous line effects onto the wrong click.
+> Version 1.36.0._

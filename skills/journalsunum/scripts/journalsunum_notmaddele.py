@@ -1,22 +1,19 @@
 """journalsunum_notmaddele.py — speaker notes as presenter-readable bullets.
 
-Turns every speaker note that starts with "Konuşma" into the layout of
-`journalsunum-r-yapi.md` §7:
+Turns every speaker note into the layout of `journalsunum-r-yapi.md` §7 (bare bullets since
+2026-12-01, user rule: no heading and no source block in the deck):
 
-    Konuşma                      18 pt bold
     • one sentence per line      18 pt, 6 pt after   (a "; " clause is its own bullet)
-                                 empty line
-    Kaynaklar                    12 pt bold
-    N. madde: <source>           12 pt, one per bullet (from the note's "N. cümle:" lines)
-    <other source lines kept>    12 pt (e.g. "Görsel: ...")
 
-The wording is not changed; only split and laid out. A slide whose sentence count differs from
-its "N. cümle:" source-line count is SKIPPED and listed (exit 1), never guessed — fix that note
-by hand. A note already in bullets only gets the font sizes. Abbreviations that end with a period
+A note that still carries the old "Konuşma" heading and "Kaynaklar" block is stripped to its
+bullets. With --with-sources the pre-2026-12-01 layout is written instead:
+    Konuşma (18 pt bold) · bullets · empty line · Kaynaklar (12 pt bold) · N. madde: <source> (12 pt)
+and a slide whose sentence count differs from its "N. cümle:" source-line count is SKIPPED and
+listed (exit 1), never guessed. The wording is not changed; only split and laid out. Abbreviations that end with a period
 inside a sentence ("ve ark.", "vd.", "Dr.", "Prof.", "Preop.", "Postop.") do not end a sentence.
 
 Usage (dry run by default; --apply writes the file in place):
-    uv run --with python-pptx==1.0.2 python journalsunum_notmaddele.py deck.pptx [--apply] [--json]
+    uv run --with python-pptx==1.0.2 python journalsunum_notmaddele.py deck.pptx [--apply] [--with-sources] [--json]
 
 Exit: 0 every note handled · 1 some slides skipped (listed) · 2 unreadable file.
 User rule 2026-11-28: "sunucu notlarını … madde madde yaz ve sunucu kolaylıkla okuyabilecek şekilde yaz".
@@ -95,6 +92,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("deck")
     ap.add_argument("--apply", action="store_true", help="write the deck in place (default: dry run)")
+    ap.add_argument("--with-sources", action="store_true",
+                    help="write the old Konuşma / Kaynaklar layout (default: bare bullets)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     try:
@@ -108,11 +107,29 @@ def main() -> int:
         if not slide.has_notes_slide:
             continue
         bodies = [sh for sh in slide.notes_slide.shapes
-                  if sh.has_text_frame and sh.text_frame.text.lstrip().startswith("Konuşma")]
+                  if sh.has_text_frame and sh.text_frame.text.strip()
+                  and sh.is_placeholder and sh.placeholder_format.type == 2]   # notes body
         if not bodies:
             continue
         tf = bodies[0].text_frame
-        if "\n• " in tf.text:
+        raw = tf.text
+        if not a.with_sources:
+            speech = re.sub(r"^\s*Konuşma\s*—?\s*", "", raw.partition("Kaynaklar")[0]).strip()
+            if speech.startswith("• "):
+                items = [l[2:].strip() for l in speech.splitlines() if l.strip().startswith("• ")]
+            else:
+                items = [b for b, _ in split_note(speech)[0]]
+            if not items:
+                continue
+            new = ["• " + b for b in items]
+            action = "unchanged" if raw.strip().splitlines() == new else "bare_bullets"
+            rows.append({"slide": idx, "action": action, "bullets": len(items)})
+            if a.apply and action != "unchanged":
+                write_lines(tf, [(t, SPEECH_PT, False) for t in new])
+            continue
+        if not raw.lstrip().startswith("Konuşma"):
+            continue
+        if "\n• " in raw:
             rows.append({"slide": idx, "action": "sizes_only"})
             if a.apply:
                 size_only(tf)
