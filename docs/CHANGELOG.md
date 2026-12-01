@@ -1224,3 +1224,13 @@ maintenance note, oldest first). New entries are appended here, not to CLAUDE.md
 >   top-level copy; write zip members by name; open the result through office_kopru before the write-back.
 >   Why: a dangling p:bldP made PowerPoint refuse a file that parsed, and a reused ZipInfo broke a preview build.
 > Version 1.35.4._
+
+> _Last update: 2026-12-02. Observations #1037 and #1038 installed on the user's order ("Evet, kur" at session close; C2 thesis-defence deck, Lee-style angle inset and pars-screw history round).
+> - **journalsunum-s-pptx** "Direct slide-XML edits": copy or build XML elements with a parser, never with a regex that
+>   must find an element's end; parse every changed part (`xml.dom.minidom.parseString`) before replacing the user's file.
+>   Why: a non-greedy `<a:pPr.*?/>` copy stopped at a self-closing child, three unclosed pPr elements passed `testzip()`
+>   and a text assert, and PowerPoint then could not open the user's deck until it was repaired.
+> - **journalsunum** SKILL.md Boundaries: a correction found while checking slides goes into the deck only; the thesis or
+>   submitted paper changes only when the user names that file, asked as its own yes/no, never bundled with the deck change.
+>   Why: a bundled "thesis and deck" offer plus a one-word "işle" edited a final thesis that the user then had reverted.
+> Version 1.35.5._

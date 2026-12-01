@@ -35,6 +35,11 @@ decides *what* goes on the slides and gets it approved; it never draws a slide i
   are source material at most.
 - **Nothing is fabricated:** no claim without a source in the material, no citation from
   memory, no figure redrawn from memory, no poster text the author did not approve.
+- **The source manuscript is not this skill's to edit (#1038).** A correction found while
+  checking a slide (a date, a "first described" claim) goes into the deck only. The thesis or
+  submitted paper changes only when the user names that file; offer it as its own yes/no,
+  never bundled with the deck change (a bundled offer + "işle" edited a final thesis that was
+  then reverted, 2026-12-01).
 
 ## Flow
 

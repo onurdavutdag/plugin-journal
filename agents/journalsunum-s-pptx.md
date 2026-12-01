@@ -225,7 +225,11 @@ takes every `p:spTgt` and `p:bldP` that names it with it — a dangling `p:bldP`
 refuse the file although the XML parses; assert no reference remains. A shape inside a `p:grpSp`
 cannot carry its own animation: put a top-level copy exactly over it (absolute box from the group's
 off/ext/chOff/chExt) and animate the copy. Write zip members by name (`writestr(name, data,
-compress_type=…)`), never with a `ZipInfo` reused from the source archive. Then open the result once
+compress_type=…)`), never with a `ZipInfo` reused from the source archive. Copy or build XML
+elements with a parser, never with a regex that must find an element's end (`<a:pPr.*?/>` stops at
+a self-closing child and leaves the pPr unclosed); parse every changed part
+(`xml.dom.minidom.parseString`) before replacing the user's file — `testzip()` and a text assert do
+not prove well-formedness (#1037). Then open the result once
 through `office_kopru.py render`/`check` and read the click order back from
 `TimeLine.MainSequence` before the write-back. Results/discussion slides follow
 `journalsunum-r-tasarim.md` §5b.
